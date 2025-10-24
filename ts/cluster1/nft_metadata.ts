@@ -17,27 +17,30 @@ umi.use(signerIdentity(signer));
         // Follow this JSON structure
         // https://docs.metaplex.com/programs/token-metadata/changelog/v1.0#json-structure
 
-        // const image = ???
-        // const metadata = {
-        //     name: "?",
-        //     symbol: "?",
-        //     description: "?",
-        //     image: "?",
-        //     attributes: [
-        //         {trait_type: '?', value: '?'}
-        //     ],
-        //     properties: {
-        //         files: [
-        //             {
-        //                 type: "image/png",
-        //                 uri: "?"
-        //             },
-        //         ]
-        //     },
-        //     creators: []
-        // };
-        // const myUri = ???
-        // console.log("Your metadata URI: ", myUri);
+        const image = "https://gateway.irys.xyz/7BoMsUdWgyU69UUtsS1zQbgUzedEmuPbu73sX3za4nPA";
+        
+        const metadata = {
+            name: "The PG RUG",
+            symbol: "PGRUG",
+            description: "The RUG NFT",
+            image,
+            attributes: [
+                { trait_type: 'Background', value: 'Gold' },
+                { trait_type: 'Rarity', value: 'Legendary' },
+                { trait_type: 'Creator', value: 'Prajwal' }
+            ],
+            properties: {
+                files: [
+                    {
+                        type: "image/png",
+                        uri: image,
+                    },
+                ]
+            },
+            creators: []
+        };
+        const myUri = await umi.uploader.uploadJson(metadata);
+        console.log("Your metadata URI: ", myUri);
     }
     catch(error) {
         console.log("Oops.. Something went wrong", error);

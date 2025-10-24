@@ -30,7 +30,7 @@ const mint = new PublicKey("BLo7Ju8KQizD6oNULQtz6qir7FL8kwbpM3kLQmAB8PfF");
             mint,              
             ata.address,       
             keypair.publicKey, 
-            100 * Number(token_decimals) 
+            1000000 * Number(token_decimals) 
         );
         console.log(`Your mint txid: ${mintTx}`);
     } catch (error) {

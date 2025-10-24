@@ -10,19 +10,28 @@ const umi = createUmi('https://api.devnet.solana.com');
 let keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const signer = createSignerFromKeypair(umi, keypair);
 
-umi.use(irysUploader());
+// umi.use(irysUploader());
+umi.use(irysUploader({address: "https://devnet.irys.xyz/",}));
 umi.use(signerIdentity(signer));
 
 (async () => {
     try {
         //1. Load image
+        const img = await readFile("./generug.png")
+        
+
         //2. Convert image to generic file.
+        
         //3. Upload image
 
         // const image = ???
+        const file = createGenericFile(img ,"generug.png" , {
+            contentType: "image/png",
 
-        // const [myUri] = ??? 
-        // console.log("Your image URI: ", myUri);
+        });
+
+        const [myUri] = await umi.uploader.upload([file])
+        console.log("Your image URI: ", myUri);
     }
     catch(error) {
         console.log("Oops.. Something went wrong", error);
